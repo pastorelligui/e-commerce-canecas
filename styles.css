@@ -486,28 +486,12 @@ body {
     animation: fadeInRight 0.8s ease-out;
 }
 
-.image-placeholder {
+.customize-image img {
+    display: block;
     width: 100%;
-    height: 400px;
-    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-white) 100%);
+    height: auto;
     border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     box-shadow: var(--shadow-md);
-    border: 3px dashed var(--color-primary);
-}
-
-.image-placeholder span {
-    font-size: 5rem;
-    margin-bottom: 1rem;
-}
-
-.image-placeholder p {
-    font-size: 1.2rem;
-    color: var(--color-text-light);
-    font-weight: 500;
 }
 
 /* Depoimentos */
