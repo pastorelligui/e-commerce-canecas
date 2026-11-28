@@ -315,6 +315,38 @@ figcaption {
     color: var(--panel);
 }
 
+/* Depth of field is limited to product photos so prices and controls stay sharp. */
+@media (prefers-reduced-motion: no-preference) {
+    .product-media {
+        overflow: hidden;
+    }
+
+    .product-media img {
+        transition: filter 220ms ease-out, transform 220ms ease-out;
+    }
+
+    .product-card:has(.product-link:focus-visible) .product-media img {
+        transform: scale(1.035);
+    }
+
+    .product-grid:has(.product-link:focus-visible)
+        .product-card:not(:has(.product-link:focus-visible)) .product-media img {
+        filter: blur(2px) saturate(.85);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .product-grid:not(:has(.product-link:focus-visible))
+        .product-card:hover .product-media img {
+        transform: scale(1.035);
+    }
+
+    .product-grid:has(.product-card:hover):not(:has(.product-link:focus-visible))
+        .product-card:not(:hover) .product-media img {
+        filter: blur(2px) saturate(.85);
+    }
+}
+
 .customize {
     display: grid;
     align-items: center;
