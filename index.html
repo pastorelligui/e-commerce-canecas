@@ -49,7 +49,20 @@
                     <h2 id="collection-title">Escolha sua caneca</h2>
                     <p>Veja os modelos e preços. O pedido começa no WhatsApp.</p>
                 </div>
-                <div class="product-grid" id="productsGrid"></div>
+                <div class="product-gallery" id="productGallery">
+                    <div class="gallery-toolbar" id="galleryToolbar" hidden>
+                        <p id="galleryHint">Deslize a foto ou use as setas.</p>
+                        <button class="gallery-switch" type="button" id="gallerySwitch" aria-controls="productsGrid">Ver em grade</button>
+                    </div>
+                    <div class="gallery-stage">
+                        <div class="product-grid" id="productsGrid"></div>
+                    </div>
+                    <div class="gallery-controls" id="galleryControls" hidden>
+                        <button type="button" id="galleryPrevious" aria-label="Caneca anterior" aria-controls="productsGrid">←</button>
+                        <p role="status" aria-atomic="true"><span id="galleryPosition"></span><span class="gallery-sr-only" id="galleryCurrent"></span></p>
+                        <button type="button" id="galleryNext" aria-label="Próxima caneca" aria-controls="productsGrid">→</button>
+                    </div>
+                </div>
                 <noscript><p>Para consultar os modelos e preços, <a href="#contato">fale com a loja</a>.</p></noscript>
                 <template id="productTemplate">
                     <article class="product-card">

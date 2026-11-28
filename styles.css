@@ -325,23 +325,23 @@ figcaption {
         transition: filter 220ms ease-out, transform 220ms ease-out;
     }
 
-    .product-card:has(.product-link:focus-visible) .product-media img {
+    .product-grid:not(.is-deck) .product-card:has(.product-link:focus-visible) .product-media img {
         transform: scale(1.035);
     }
 
-    .product-grid:has(.product-link:focus-visible)
+    .product-grid:not(.is-deck):has(.product-link:focus-visible)
         .product-card:not(:has(.product-link:focus-visible)) .product-media img {
         filter: blur(2px) saturate(.85);
     }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .product-grid:not(:has(.product-link:focus-visible))
+    .product-grid:not(.is-deck):not(:has(.product-link:focus-visible))
         .product-card:hover .product-media img {
         transform: scale(1.035);
     }
 
-    .product-grid:has(.product-card:hover):not(:has(.product-link:focus-visible))
+    .product-grid:not(.is-deck):has(.product-card:hover):not(:has(.product-link:focus-visible))
         .product-card:not(:hover) .product-media img {
         filter: blur(2px) saturate(.85);
     }
@@ -469,4 +469,164 @@ figcaption {
     .button:active {
         transform: none;
     }
+}
+
+/* Pilha de produtos */
+.product-gallery {
+    --gallery-tint: var(--lilac);
+}
+
+.gallery-toolbar,
+.gallery-controls {
+    display: flex;
+    align-items: center;
+}
+
+.gallery-toolbar[hidden],
+.gallery-controls[hidden] {
+    display: none;
+}
+
+.gallery-toolbar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-bottom: .75rem;
+}
+
+.product-gallery[data-view="deck"] .gallery-toolbar {
+    max-width: 52rem;
+    margin-inline: auto;
+}
+
+.gallery-toolbar p {
+    color: var(--muted);
+    font-size: .93rem;
+}
+
+.gallery-switch,
+.gallery-controls button {
+    min-height: 44px;
+    border: 1px solid var(--violet);
+    border-radius: .5rem;
+    background: var(--panel);
+    color: var(--violet);
+    font: 700 .94rem var(--body);
+    cursor: pointer;
+}
+
+.gallery-switch {
+    padding-inline: .8rem;
+}
+
+.gallery-switch:hover,
+.gallery-controls button:hover {
+    background: var(--violet);
+    color: var(--panel);
+}
+
+.product-gallery[data-view="deck"] .gallery-stage {
+    max-width: 52rem;
+    margin-inline: auto;
+    overflow: hidden;
+    overflow: clip;
+    padding: 1.25rem clamp(1rem, 5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--gallery-tint);
+}
+
+.product-grid.is-deck {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 21.5rem;
+    margin-inline: auto;
+    isolation: isolate;
+}
+
+.is-deck .product-card {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.is-deck .product-card[data-depth="2"] {
+    visibility: visible;
+    transform: translateX(-3%) rotate(-6deg) scale(.92);
+    z-index: 1;
+}
+
+.is-deck .product-card[data-depth="1"] {
+    visibility: visible;
+    transform: translateX(3%) rotate(5deg) scale(.96);
+    z-index: 2;
+}
+
+.is-deck .product-card[data-depth="0"] {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(var(--drag-x, 0px)) rotate(var(--drag-angle, 0deg));
+    z-index: 3;
+}
+
+.is-deck .product-card[data-leaving] {
+    visibility: visible;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.is-deck .product-media {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+}
+
+.is-deck .product-media img {
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .is-deck .product-card[data-depth="0"] .product-media {
+        cursor: grab;
+    }
+
+    .is-deck .product-card[data-dragging] .product-media {
+        cursor: grabbing;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .product-gallery[data-view="deck"] .gallery-stage {
+        transition: background-color 240ms ease-out;
+    }
+
+    .is-deck .product-card:not([data-dragging], [data-leaving]) {
+        transition: transform 240ms cubic-bezier(.2, .7, .25, 1);
+    }
+}
+
+.gallery-controls {
+    justify-content: center;
+    gap: 1rem;
+    margin-top: .8rem;
+}
+
+.gallery-controls button {
+    width: 46px;
+    font-size: 1.25rem;
+}
+
+.gallery-controls p {
+    min-width: 4.5rem;
+    text-align: center;
+    font-size: .94rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.gallery-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
