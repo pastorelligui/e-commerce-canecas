@@ -1,5 +1,5 @@
 // Configuração - Substitua pelo seu número do WhatsApp (apenas números, sem espaços ou caracteres especiais)
-const WHATSAPP_NUMBER = '5511999999999'; // Exemplo: 5511999999999 (código do país + DDD + número)
+const WHATSAPP_NUMBER = '5511981422948'; // Código do país + DDD + número
 
 // Imagens de fundo dos slides do carrossel
 // Substitua pelas URLs das suas imagens ou use caminhos locais (ex: 'images/banner1.jpg')
@@ -202,7 +202,7 @@ function renderProducts() {
                 <h3 class="product-name">${product.name}</h3>
                 <p class="product-description">${product.description}</p>
                 <div class="product-price">${product.price}</div>
-                <button class="product-btn" onclick="handleProductClick('${product.name}')">
+                <button class="product-btn" onclick="handleProductClick(${product.id})">
                     💬 Comprar via WhatsApp
                 </button>
             </div>
@@ -236,8 +236,11 @@ function renderProducts() {
 }
 
 // Função para lidar com clique no produto
-function handleProductClick(productName) {
-    const message = `Olá! Gostaria de comprar a caneca ${productName}.`;
+function handleProductClick(productId) {
+    const product = products.find(product => product.id === productId);
+    if (!product) return;
+
+    const message = `Olá, vi o ${product.name} no valor de ${product.price}. Quero comprar esse produto`;
     openWhatsApp(message);
 }
 
