@@ -47,7 +47,7 @@
             <div class="wrap">
                 <div class="section-intro">
                     <h2 id="collection-title">Escolha sua caneca</h2>
-                    <p>Explore as prateleiras e toque em uma caneca para ver os detalhes.</p>
+                    <p>Passe o mouse, toque ou use o teclado para explorar a coleção.</p>
                 </div>
                 <div class="product-grid" id="productsGrid"></div>
                 <noscript><p>Para consultar os modelos e preços, <a href="#contato">fale com a loja</a>.</p></noscript>
@@ -76,8 +76,11 @@
                             <img id="detailImage" alt="" decoding="async">
                             <p id="detailFallback" hidden>Imagem indisponível</p>
                             <p class="product-photo-note" id="detailPhotoNote" hidden>Imagem ilustrativa</p>
+                            <button class="detail-nav detail-prev" id="detailPrevious" type="button" aria-label="Caneca anterior">←</button>
+                            <button class="detail-nav detail-next" id="detailNext" type="button" aria-label="Próxima caneca">→</button>
                         </div>
                         <div class="detail-copy">
+                            <p class="detail-position" role="status" aria-atomic="true"><span id="detailPosition"></span><span class="showcase-sr-only" id="detailAnnouncement"></span></p>
                             <h2 id="detailName"></h2>
                             <p class="detail-description" id="detailDescription"></p>
                             <p class="detail-price" id="detailPrice"></p>
