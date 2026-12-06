@@ -414,6 +414,7 @@ body:has(.product-dialog[open]) {
 }
 
 .detail-media {
+    position: relative;
     display: grid;
     place-items: center;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -629,4 +630,17 @@ body:has(.product-dialog[open]) {
     .button:active {
         transform: none;
     }
+}
+
+.product-photo-note {
+    position: absolute;
+    left: .4rem;
+    bottom: .4rem;
+    max-width: calc(100% - .8rem);
+    padding: .1rem .35rem;
+    border-radius: .25rem;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 600;
 }

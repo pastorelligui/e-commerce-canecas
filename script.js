@@ -35,7 +35,8 @@ const products = [
         name: 'Caneca Luxo Dourada',
         description: 'Acabamento dourado metálico que adiciona elegância ao seu dia a dia.',
         price: 'R$ 79,90',
-        image: 'https://mimospersonalizadosstore.com.br/wp-content/uploads/2022/03/Caneca-Cromada-Dourada.jpg'
+        image: 'images/caneca-luxo-dourada.webp',
+        illustrative: true
     },
     {
         name: 'Caneca Vintage Retrô',
@@ -63,14 +64,16 @@ const detailFallback = document.querySelector('#detailFallback');
 let detailImage = document.querySelector('#detailImage');
 let lastTrigger = null;
 
-function preparePhoto(photo, fallback, product) {
-    photo.alt = product.name;
+function preparePhoto(photo, fallback, product, note) {
+    photo.alt = product.illustrative ? 'Imagem ilustrativa de ' + product.name : product.name;
     photo.hidden = false;
     fallback.hidden = true;
+    note.hidden = !product.illustrative;
     photo.addEventListener('error', () => {
         if (!photo.isConnected) return;
         photo.hidden = true;
         fallback.hidden = false;
+        note.hidden = true;
     }, { once: true });
     photo.src = product.image;
 }
@@ -89,7 +92,7 @@ function openProduct(product, trigger) {
     nextImage.decoding = 'async';
     detailImage.replaceWith(nextImage);
     detailImage = nextImage;
-    preparePhoto(detailImage, detailFallback, product);
+    preparePhoto(detailImage, detailFallback, product, document.querySelector('#detailPhotoNote'));
     detailMedia.style.setProperty('--product-color', getComputedStyle(trigger.closest('.product-card')).getPropertyValue('--product-color'));
     detailDialog.showModal();
 }
@@ -114,7 +117,7 @@ detailDialog.addEventListener('close', () => {
 for (const product of products) {
     const card = productTemplate.content.cloneNode(true);
     const button = card.querySelector('.product-open');
-    preparePhoto(card.querySelector('img'), card.querySelector('.product-image-fallback'), product);
+    preparePhoto(card.querySelector('img'), card.querySelector('.product-image-fallback'), product, card.querySelector('.product-photo-note'));
     card.querySelector('.product-name').textContent = product.name;
     card.querySelector('.product-price').textContent = product.price;
     button.setAttribute('aria-label', 'Ver detalhes de ' + product.name + ', ' + product.price);
