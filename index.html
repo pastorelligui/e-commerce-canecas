@@ -47,36 +47,42 @@
             <div class="wrap">
                 <div class="section-intro">
                     <h2 id="collection-title">Escolha sua caneca</h2>
-                    <p>Veja os modelos e preços. O pedido começa no WhatsApp.</p>
+                    <p>Explore as prateleiras e toque em uma caneca para ver os detalhes.</p>
                 </div>
-                <div class="product-gallery" id="productGallery">
-                    <div class="gallery-toolbar" id="galleryToolbar" hidden>
-                        <p id="galleryHint">Deslize a foto ou use as setas.</p>
-                        <button class="gallery-switch" type="button" id="gallerySwitch" aria-controls="productsGrid">Ver em grade</button>
-                    </div>
-                    <div class="gallery-stage">
-                        <div class="product-grid" id="productsGrid"></div>
-                    </div>
-                    <div class="gallery-controls" id="galleryControls" hidden>
-                        <button type="button" id="galleryPrevious" aria-label="Caneca anterior" aria-controls="productsGrid">←</button>
-                        <p role="status" aria-atomic="true"><span id="galleryPosition"></span><span class="gallery-sr-only" id="galleryCurrent"></span></p>
-                        <button type="button" id="galleryNext" aria-label="Próxima caneca" aria-controls="productsGrid">→</button>
-                    </div>
-                </div>
+                <div class="product-grid" id="productsGrid"></div>
                 <noscript><p>Para consultar os modelos e preços, <a href="#contato">fale com a loja</a>.</p></noscript>
                 <template id="productTemplate">
                     <article class="product-card">
-                        <div class="product-media">
-                            <img alt="" loading="lazy" decoding="async">
-                            <span class="product-image-fallback" hidden>Imagem indisponível</span>
-                        </div>
-                        <div class="product-info">
-                            <h3 class="product-name"></h3>
-                            <p class="product-price"></p>
-                            <a class="button product-link" target="_blank" rel="noopener noreferrer">Comprar via WhatsApp <span aria-hidden="true">↗</span></a>
-                        </div>
+                        <button class="product-open" type="button" aria-haspopup="dialog" aria-controls="productDialog">
+                            <span class="product-media">
+                                <img alt="" loading="lazy" decoding="async">
+                                <span class="product-image-fallback" hidden>Imagem indisponível</span>
+                            </span>
+                            <span class="product-plank" aria-hidden="true"></span>
+                            <span class="product-info">
+                                <span class="product-name"></span>
+                                <span class="product-price"></span>
+                                <span class="product-more" aria-hidden="true">+</span>
+                            </span>
+                        </button>
                     </article>
                 </template>
+
+                <dialog class="product-dialog" id="productDialog" aria-labelledby="detailName" aria-describedby="detailDescription">
+                    <button class="detail-close" id="detailClose" type="button" aria-label="Fechar detalhes" autofocus>×</button>
+                    <div class="detail-layout">
+                        <div class="detail-media" id="detailMedia">
+                            <img id="detailImage" alt="" decoding="async">
+                            <p id="detailFallback" hidden>Imagem indisponível</p>
+                        </div>
+                        <div class="detail-copy">
+                            <h2 id="detailName"></h2>
+                            <p class="detail-description" id="detailDescription"></p>
+                            <p class="detail-price" id="detailPrice"></p>
+                            <a class="button button-primary detail-buy" id="detailBuy" target="_blank" rel="noopener noreferrer">Comprar via WhatsApp <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </section>
 
