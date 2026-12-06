@@ -49,6 +49,10 @@
                     <h2 id="collection-title">Escolha sua caneca</h2>
                     <p>Passe o mouse, toque ou use o teclado para explorar a coleção.</p>
                 </div>
+                <div class="category-toolbar">
+                    <div class="category-filters" id="categoryFilters" role="group" aria-label="Categorias de canecas"></div>
+                    <p class="category-count" id="categoryCount" role="status" aria-atomic="true"></p>
+                </div>
                 <div class="product-grid" id="productsGrid"></div>
                 <noscript><p>Para consultar os modelos e preços, <a href="#contato">fale com a loja</a>.</p></noscript>
                 <template id="productTemplate">
@@ -84,7 +88,8 @@
                             <h2 id="detailName"></h2>
                             <p class="detail-description" id="detailDescription"></p>
                             <p class="detail-price" id="detailPrice"></p>
-                            <a class="button button-primary detail-buy" id="detailBuy" target="_blank" rel="noopener noreferrer">Comprar via WhatsApp <span aria-hidden="true">↗</span></a>
+                            <p class="detail-demo-notice" id="detailDemoNotice" hidden>Modelo fictício e preço ilustrativo. Consulte a possibilidade de encomenda com a loja.</p>
+                            <a class="button button-primary detail-buy" id="detailBuy" target="_blank" rel="noopener noreferrer"><span id="detailBuyLabel">Comprar via WhatsApp</span> <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </dialog>
